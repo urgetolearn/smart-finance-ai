@@ -50,7 +50,7 @@ function App() {
       await delay(800);
 
       try {
-        const res = await fetch("http://localhost:5000/api/finance/analyze", {
+        const res = await fetch("https://smart-finance-ai-production.up.railway.app/api/finance/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ income, expenses, goal }),
@@ -71,7 +71,7 @@ function App() {
       await delay(800);
 
       try {
-        const res = await fetch("http://localhost:5000/api/finance/investment", {
+        const res = await fetch("https://smart-finance-ai-production.up.railway.app/api/finance/investment", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(userData),
@@ -92,7 +92,7 @@ function App() {
       await delay(800);
 
       try {
-        const res = await fetch("http://localhost:5000/api/finance/report", {
+        const res = await fetch("https://smart-finance-ai-production.up.railway.app/api/finance/report", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(userData),
@@ -157,9 +157,8 @@ function App() {
     </div>
   );
 }
-// helper to download a file from POST response (blob)
 async function downloadReportFromServer(userData, format = "pdf") {
-  const res = await fetch("http://localhost:5000/api/finance/download", {
+  const res = await fetch("https://smart-finance-ai-production.up.railway.app/api/finance/download", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...userData, format }),
